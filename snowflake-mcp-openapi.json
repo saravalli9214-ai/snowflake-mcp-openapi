@@ -1,0 +1,48 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Snowflake MCP Cortex Analyst",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v2/databases/DASH_MCP_DB/schemas/DATA/mcp-servers/DASH_MCP_SERVER": {
+      "post": {
+        "operationId": "askCortexAnalyst",
+        "summary": "Send natural language query to Snowflake Cortex Analyst",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tool_name": {
+                    "type": "string",
+                    "example": "Finance_and_Risk_Assessment_Semantic_View"
+                  },
+                  "message": {
+                    "type": "string",
+                    "example": "What were total sales last month?"
+                  }
+                },
+                "required": ["tool_name", "message"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response from Snowflake MCP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
